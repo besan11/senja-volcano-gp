@@ -416,6 +416,15 @@ export function createGame(canvas) {
       buildRace(0, 0, game.seed);
       return;
     }
+    if (name === 'countdown') {
+      // The start itself: the full grid lined up ahead, three red lights
+      // lit, "3" on the board — the moment before GO.
+      startRace();
+      game.phase = 'countdown';
+      game.countdown = 2.6;
+      game.frozen = true;
+      return;
+    }
     if (name === 'cover') {
       startRace();
       game.phase = 'race';
