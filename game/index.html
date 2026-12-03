@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENJA GP — Volcano Coast Grand Prix</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0b0b14; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<script type="module">
+  import { createGame } from './src/main.js';
+  import { applyShot } from './src/shots.js';
+  const game = createGame(document.getElementById('game'));
+  const params = new URLSearchParams(location.search);
+  const shot = params.get('shot');
+  if (shot) {
+    applyShot(game, shot, Number(params.get('seed') || 7));
+  }
+  game.start();
+</script>
+</body>
+</html>
